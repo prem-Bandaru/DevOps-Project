@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Study Schedule Maker</title>
+
+<style>
+
+body{
+font-family: 'Segoe UI', sans-serif;
+margin:0;
+background:linear-gradient(135deg,#1a0f3d,#2e1a6b,#4b2ca0);
+color:white;
+}
+
+header{
+text-align:center;
+padding:40px;
+background:rgba(0,0,0,0.3);
+}
+
+header h1{
+font-size:42px;
+color:#ffd700;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:40px;
+background:#140c33;
+padding:15px;
+}
+
+nav a{
+color:#ffd700;
+text-decoration:none;
+font-weight:bold;
+}
+
+section{
+padding:50px;
+max-width:1100px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+margin-bottom:40px;
+}
+
+h2{
+color:#ffd700;
+margin-bottom:20px;
+}
+
+input,select,button{
+padding:10px;
+margin:10px;
+border-radius:8px;
+border:none;
+}
+
+button{
+background:#ffd700;
+color:#1a0f3d;
+font-weight:bold;
+cursor:pointer;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid rgba(255,255,255,0.3);
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#ffd700;
+color:black;
+}
+
+.progress{
+background:white;
+height:20px;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress-bar{
+background:#ffd700;
+height:100%;
+width:0%;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#140c33;
+}
+
+.icon{
+font-size:50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📚 Royal Study Schedule Maker</h1>
+<p>Create your perfect study plan and achieve academic success</p>
+</header>
+
+<nav>
+<a href="#planner">Planner</a>
+<a href="#subjects">Subjects</a>
+<a href="#timer">Study Timer</a>
+<a href="#progress">Progress</a>
+<a href="#tips">Study Tips</a>
+</nav>
+
+<section id="planner">
+
+<div class="card">
+
+<h2>📅 Daily Study Planner</h2>
+
+<label>Subject:</label>
+<input type="text" id="subject">
+
+<label>Start Time:</label>
+<input type="time" id="start">
+
+<label>End Time:</label>
+<input type="time" id="end">
+
+<button onclick="addTask()">Add to Schedule</button>
+
+<table id="scheduleTable">
+<tr>
+<th>Subject</th>
+<th>Start Time</th>
+<th>End Time</th>
+</tr>
+</table>
+
+</div>
+
+</section>
+
+<section id="subjects">
+
+<div class="card">
+
+<h2>📖 Subject Organizer</h2>
+
+<p>Add subjects you want to focus on this semester.</p>
+
+<input type="text" id="newSubject" placeholder="Enter subject">
+<button onclick="addSubject()">Add Subject</button>
+
+<ul id="subjectList"></ul>
+
+</div>
+
+</section>
+
+<section id="timer">
+
+<div class="card" style="text-align:center;">
+
+<h2>⏱ Study Timer (Pomodoro)</h2>
+
+<div class="icon">⏳</div>
+
+<h1 id="time">25:00</h1>
+
+<button onclick="startTimer()">Start</button>
+<button onclick="resetTimer()">Reset</button>
+
+</div>
+
+</section>
+
+<section id="progress">
+
+<div class="card">
+
+<h2>📈 Study Progress Tracker</h2>
+
+<p>Track how much of your study goal is completed.</p>
+
+<input type="number" id="progressInput" placeholder="Enter % completed">
+
+<button onclick="updateProgress()">Update</button>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+</div>
+
+</section>
+
+<section id="tips">
+
+<div class="card">
+
+<h2>🎯 Smart Study Tips</h2>
+
+<ul>
+<li>Study in focused sessions of 25-50 minutes.</li>
+<li>Take short breaks between sessions.</li>
+<li>Use active recall and practice problems.</li>
+<li>Remove distractions while studying.</li>
+<li>Review your notes every day.</li>
+<li>Sleep well before exams.</li>
+</ul>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>✨ Stay Consistent. Stay Focused. Achieve Excellence. ✨</p>
+<p>Royal Study Planner © 2026</p>
+
+</footer>
+
+<script>
+
+function addTask(){
+
+let subject=document.getElementById("subject").value;
+let start=document.getElementById("start").value;
+let end=document.getElementById("end").value;
+
+let table=document.getElementById("scheduleTable");
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=subject;
+row.insertCell(1).innerHTML=start;
+row.insertCell(2).innerHTML=end;
+
+}
+
+function addSubject(){
+
+let subject=document.getElementById("newSubject").value;
+
+let li=document.createElement("li");
+li.innerText=subject;
+
+document.getElementById("subjectList").appendChild(li);
+
+}
+
+let time=1500;
+let timer;
+
+function startTimer(){
+
+timer=setInterval(function(){
+
+let minutes=Math.floor(time/60);
+let seconds=time%60;
+
+document.getElementById("time").innerHTML=
+minutes+":"+(seconds<10?"0":"")+seconds;
+
+time--;
+
+if(time<0){
+clearInterval(timer);
+alert("Study Session Complete!");
+}
+
+},1000);
+
+}
+
+function resetTimer(){
+clearInterval(timer);
+time=1500;
+document.getElementById("time").innerHTML="25:00";
+}
+
+function updateProgress(){
+
+let value=document.getElementById("progressInput").value;
+
+document.getElementById("progressBar").style.width=value+"%";
+
+}
+
+</script>
+
+</body>
+</html>
